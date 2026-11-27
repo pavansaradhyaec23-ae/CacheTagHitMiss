@@ -1,2 +1,5 @@
 sim/
 *.vcd
+.venv/
+test/sim_build/
+test/__pycache__/

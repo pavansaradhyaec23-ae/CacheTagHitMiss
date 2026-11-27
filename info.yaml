@@ -1,1 +1,54 @@
-author: "Pavan S Aradhya, Somashekhar S Biradar, Y S Harshal, Sujal P Koligudd, Shylashree N, RV College of Engineering"
+# Tiny Tapeout project information
+project:
+  title: "Cache Tag Hit/Miss Controller"
+  author: "Pavan S Aradhya, Somashekhar S Biradar, Y S Harshal, Sujal P Koligudd, Shylashree N"
+  discord: ""
+  description: "4-line direct-mapped cache tag controller with hit/miss detection and hit and access counters"
+  language: "Verilog"
+  clock_hz: 10000000
+
+  # Project occupies one Tiny Tapeout tile
+  tiles: "1x1"
+
+  # Top-level Tiny Tapeout module
+  top_module: "tt_um_pavansaradhyaec23_cachetaghitmiss"
+
+  # RTL source files located in src/
+  source_files:
+    - "project.v"
+    - "cache_tag_controller.v"
+
+# Pin descriptions
+pinout:
+  # Address input
+  ui[0]: "ADDR0"
+  ui[1]: "ADDR1"
+  ui[2]: "ADDR2"
+  ui[3]: "ADDR3"
+  ui[4]: "ADDR4"
+  ui[5]: "ADDR5"
+  ui[6]: "ADDR6"
+  ui[7]: "ADDR7"
+
+  # Output pins
+  uo[0]: "HIT"
+  uo[1]: "MISS"
+  uo[2]: "COUNT0"
+  uo[3]: "COUNT1"
+  uo[4]: "COUNT2"
+  uo[5]: "COUNT3"
+  uo[6]: "COUNT4"
+  uo[7]: "COUNT5"
+
+  # Bidirectional pins used as inputs
+  uio[0]: "ACCESS"
+  uio[1]: "COUNT_SELECT"
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change
+yaml_version: 6
