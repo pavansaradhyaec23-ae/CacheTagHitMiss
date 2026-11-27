@@ -27,6 +27,7 @@ jobs:
 
       - name: Run simulation
         run: |
+          mkdir -p sim
           set -o pipefail
           vvp /tmp/cache_test | tee /tmp/simulation.log
           if grep -q "FAIL" /tmp/simulation.log; then
