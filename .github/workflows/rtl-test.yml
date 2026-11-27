@@ -1,0 +1,35 @@
+name: RTL Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile RTL and testbench
+        run: |
+          iverilog -g2012 -o /tmp/cache_test \
+            rtl/cache_tag_controller.v \
+            tb/cache_tag_controller_tb.v
+
+      - name: Run simulation
+        run: |
+          set -o pipefail
+          vvp /tmp/cache_test | tee /tmp/simulation.log
+          if grep -q "FAIL" /tmp/simulation.log; then
+            echo "Testbench reported a failure"
+            exit 1
+          fi
